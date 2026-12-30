@@ -1,49 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="450" height="178" viewBox="0 0 450 178" role="img" aria-label="Haricodezz Top Languages">
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="198" viewBox="0 0 450 198" role="img" aria-label="Haricodezz Top Languages">
   <defs>
     <clipPath id="lang-bar">
-      <rect x="24" y="54" width="402" height="10" rx="5" />
+      <rect x="24" y="56" width="402" height="10" rx="5" />
+    </clipPath>
+    <linearGradient id="lg-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1526" />
+      <stop offset="100%" stop-color="#14192e" />
+    </linearGradient>
+    <linearGradient id="lg-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <clipPath id="lg-clip">
+      <rect x="0.5" y="0.5" width="449" height="197" rx="10" />
     </clipPath>
   </defs>
   <style>
-    .title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #58a6ff; }
-    .label { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
-    .pct { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+    .title { font: 700 15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f8fafc; }
+    .label { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+    .pct { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #94a3b8; }
   </style>
-  <rect x="0.5" y="0.5" width="449" height="177" rx="6" fill="#0d1117" stroke="#30363d" />
-  <text x="24" y="32" class="title">Top Languages</text>
-  <rect x="24" y="54" width="402" height="10" rx="5" fill="#161b22" />
+  <g clip-path="url(#lg-clip)">
+    <rect width="450" height="198" fill="url(#lg-bg)" />
+    <rect x="0" y="0" width="450" height="3" fill="url(#lg-top)" />
+  </g>
+  <rect x="0.5" y="0.5" width="449" height="197" rx="10" fill="none" stroke="#2a3150" />
+  <text x="24" y="33" class="title">Most Used Languages</text>
+  <rect x="24" y="56" width="402" height="10" rx="5" fill="#182036" />
   <g clip-path="url(#lang-bar)">
-    <rect x="24.00" y="54" width="247.24" height="10" fill="#3178c6" /><rect x="271.24" y="54" width="74.86" height="10" fill="#3572A5" /><rect x="346.10" y="54" width="38.31" height="10" fill="#e34c26" /><rect x="384.41" y="54" width="20.77" height="10" fill="#f1e05a" /><rect x="405.18" y="54" width="15.44" height="10" fill="#663399" /><rect x="420.62" y="54" width="5.38" height="10" fill="#f34b7d" />
+    <rect x="24.00" y="56" width="250.18" height="10" fill="#3178c6" /><rect x="274.18" y="56" width="78.10" height="10" fill="#3572A5" /><rect x="352.28" y="56" width="38.48" height="10" fill="#e34c26" /><rect x="390.76" y="56" width="16.07" height="10" fill="#8b5cf6" /><rect x="406.83" y="56" width="13.43" height="10" fill="#f1e05a" /><rect x="420.26" y="56" width="5.74" height="10" fill="#f34b7d" />
   </g>
   
-    <g transform="translate(24.0, 88)">
+    <g transform="translate(24.0, 96)">
       <circle cx="5" cy="-4" r="4.5" fill="#3178c6" />
       <text x="16" y="0" class="label">TypeScript</text>
-      <text x="189.0" y="0" text-anchor="end" class="pct">61.5%</text>
+      <text x="189.0" y="0" text-anchor="end" class="pct">62.2%</text>
     </g>
-    <g transform="translate(237.0, 88)">
+    <g transform="translate(237.0, 96)">
       <circle cx="5" cy="-4" r="4.5" fill="#3572A5" />
       <text x="16" y="0" class="label">Python</text>
-      <text x="189.0" y="0" text-anchor="end" class="pct">18.6%</text>
+      <text x="189.0" y="0" text-anchor="end" class="pct">19.4%</text>
     </g>
-    <g transform="translate(24.0, 114)">
+    <g transform="translate(24.0, 124)">
       <circle cx="5" cy="-4" r="4.5" fill="#e34c26" />
       <text x="16" y="0" class="label">HTML</text>
-      <text x="189.0" y="0" text-anchor="end" class="pct">9.5%</text>
+      <text x="189.0" y="0" text-anchor="end" class="pct">9.6%</text>
     </g>
-    <g transform="translate(237.0, 114)">
+    <g transform="translate(237.0, 124)">
+      <circle cx="5" cy="-4" r="4.5" fill="#8b5cf6" />
+      <text x="16" y="0" class="label">CSS</text>
+      <text x="189.0" y="0" text-anchor="end" class="pct">4.0%</text>
+    </g>
+    <g transform="translate(24.0, 152)">
       <circle cx="5" cy="-4" r="4.5" fill="#f1e05a" />
       <text x="16" y="0" class="label">JavaScript</text>
-      <text x="189.0" y="0" text-anchor="end" class="pct">5.2%</text>
+      <text x="189.0" y="0" text-anchor="end" class="pct">3.3%</text>
     </g>
-    <g transform="translate(24.0, 140)">
-      <circle cx="5" cy="-4" r="4.5" fill="#663399" />
-      <text x="16" y="0" class="label">CSS</text>
-      <text x="189.0" y="0" text-anchor="end" class="pct">3.8%</text>
-    </g>
-    <g transform="translate(237.0, 140)">
+    <g transform="translate(237.0, 152)">
       <circle cx="5" cy="-4" r="4.5" fill="#f34b7d" />
       <text x="16" y="0" class="label">C++</text>
-      <text x="189.0" y="0" text-anchor="end" class="pct">1.3%</text>
+      <text x="189.0" y="0" text-anchor="end" class="pct">1.4%</text>
     </g>
 </svg>

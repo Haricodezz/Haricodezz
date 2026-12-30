@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="164" viewBox="0 0 900 164" role="img" aria-label="Hi, I am Hari Prakash Yadav — AI Engineer, Generative AI and LLM Engineer, Software Developer">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="55%" stop-color="#0b0f1a" />
+      <stop offset="100%" stop-color="#131630" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="55%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <radialGradient id="orb-purple" cx="85%" cy="15%" r="42%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0b0f1a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb-blue" cx="15%" cy="95%" r="36%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0b0f1a" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#334155" fill-opacity="0.35" />
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="0.5" y="0.5" width="899" height="163" rx="12" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#card-clip)">
+    <rect width="900" height="164" fill="url(#bg-grad)" />
+    <rect width="900" height="164" fill="url(#dots)" />
+    <rect width="900" height="164" fill="url(#orb-purple)" />
+    <rect width="900" height="164" fill="url(#orb-blue)" />
+    <rect x="0" y="0" width="900" height="3" fill="url(#accent-grad)" />
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="163" rx="12" fill="none" stroke="#2a3150" />
+
+  <!-- Terminal pill -->
+  <rect x="34" y="26" width="138" height="26" rx="13" fill="#161c32" stroke="#2a3150" />
+  <text x="50" y="43.5" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="600" fill="#38bdf8">&gt;_ Haricodezz</text>
+
+  <!-- Main Heading -->
+  <text x="34" y="96" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="38" font-weight="800" fill="#f8fafc">Hi, I'm <tspan fill="url(#accent-grad)">Hari Prakash Yadav</tspan></text>
+
+  <!-- Metadata -->
+  <text x="34" y="128" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#94a3b8">M.Tech Advanced Computing, MANIT Bhopal   &#183;   Bhopal, India   &#183;   AI &amp; Full-Stack Engineering</text>
+</svg>

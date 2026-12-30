@@ -1,97 +1,234 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0d1117,100:161b22&height=150&text=Hari%20Prakash%20Yadav&fontColor=e6edf3&fontSize=42&fontAlignY=42&desc=AI%20Engineer%20%7C%20Generative%20AI%20%26%20LLM%20Engineering%20%7C%20Software%20Development&descColor=8b949e&descSize=15&descAlignY=67" alt="Hari Prakash Yadav — AI Engineer, Generative AI and LLM Engineering, Software Development" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Hi, I'm Hari Prakash Yadav — M.Tech Advanced Computing, MANIT Bhopal, Bhopal, India" width="100%" />
 
-**M.Tech in Advanced Computing · MANIT Bhopal**
+<br />
 
-Building intelligent AI systems, Generative AI & LLM applications, and scalable full-stack software.
+<table>
+  <tr>
+    <td align="center" width="210">
+      <img src="./assets/avatar.svg" alt="Hari Prakash Yadav GitHub profile picture" width="156" height="156" />
+    </td>
+    <td align="left" width="380">
+      <a href="https://github.com/Haricodezz">
+        <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=900&color=A855F7&vCenter=true&width=360&height=36&lines=AI+Engineer;Generative+AI+Engineer;Software+Developer" alt="Animated roles: AI Engineer, Generative AI Engineer, Software Developer" />
+      </a>
+      <p>
+        <strong>M.Tech Advanced Computing</strong> · MANIT Bhopal<br />
+        <strong>Location:</strong> Bhopal, India
+      </p>
+      <p>Building intelligent AI systems, Generative AI &amp; LLM applications, and scalable full-stack software.</p>
+      <p>
+        <a href="https://github.com/Haricodezz"><img src="https://img.shields.io/badge/GitHub-Haricodezz-111827?style=for-the-badge&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="GitHub profile Haricodezz" /></a>&nbsp;
+        <a href="https://www.linkedin.com/in/hari-prakash-yadav-27788a29b/"><img src="https://img.shields.io/badge/LinkedIn-Connect-111827?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4YmRmOCI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMCAxLTIuMDYzLTIuMDY1IDIuMDY0IDIuMDY0IDAgMSAxIDIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D&labelColor=0b0f1a" alt="LinkedIn profile" /></a>&nbsp;
+        <a href="mailto:hariprakash7059@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-111827?style=for-the-badge&logo=gmail&logoColor=a855f7&labelColor=0b0f1a" alt="Email Hari Prakash Yadav" /></a>
+      </p>
+    </td>
+    <td align="center" width="330">
+      <img src="./assets/hero-code.svg" alt="Developer profile TypeScript snippet" width="315" />
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<img src="./assets/overview-strip.svg" alt="Live GitHub overview metrics automatically updated by GitHub Actions" width="100%" />
 
 </div>
 
 ---
 
-### About
-
-- **Education:** M.Tech in Advanced Computing, MANIT Bhopal
-- **Career Focus:** AI Engineering, Generative AI & LLM Engineering, and Software Development (SDE)
-- **Core Areas:** Machine learning, deep learning, NLP, retrieval-augmented generation (RAG), and full-stack web development
+<table>
+  <tr>
+    <td valign="top" width="52%">
+      <h3>About Me</h3>
+      <ul>
+        <li><strong>Education:</strong> M.Tech Advanced Computing, MANIT Bhopal</li>
+        <li><strong>Location:</strong> Bhopal, India</li>
+        <li><strong>Career Focus:</strong> AI Engineering, Generative AI &amp; LLM Engineering, and Software Development (SDE)</li>
+        <li><strong>Interests:</strong> Applied ML, deep learning, NLP, retrieval-augmented generation (RAG), and full-stack web engineering</li>
+        <li><strong>Learning Goal:</strong> Shipping production-ready LLM workflows backed by clean system design and strong algorithmic foundations</li>
+      </ul>
+    </td>
+    <td valign="top" width="48%">
+      <h3>Currently Exploring</h3>
+      <ul>
+        <li>LLM Engineering</li>
+        <li>RAG and AI Agents</li>
+        <li>LangChain and LangGraph</li>
+        <li>MLOps and Deployment</li>
+        <li>System Design</li>
+        <li>Advanced DSA with C++</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-### Tech Stack
+### Technology Stack
 
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=3776ab)
-![C++](https://img.shields.io/badge/C%2B%2B-161b22?style=for-the-badge&logo=cplusplus&logoColor=00599c)
-![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=f7df1e)
-![SQL](https://img.shields.io/badge/SQL-161b22?style=for-the-badge)
-
-**AI / ML & Generative AI**
-
-![LangChain](https://img.shields.io/badge/LangChain-161b22?style=for-the-badge&logo=langchain&logoColor=ffffff)
-![Hugging Face](https://img.shields.io/badge/Hugging%20Face-161b22?style=for-the-badge&logo=huggingface&logoColor=ffd21e)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-161b22?style=for-the-badge)
-![Deep Learning](https://img.shields.io/badge/Deep%20Learning-161b22?style=for-the-badge)
-![NLP](https://img.shields.io/badge/NLP-161b22?style=for-the-badge)
-![RAG](https://img.shields.io/badge/RAG-161b22?style=for-the-badge)
-
-**Development**
-
-![React.js](https://img.shields.io/badge/React.js-161b22?style=for-the-badge&logo=react&logoColor=61dafb)
-![Next.js](https://img.shields.io/badge/Next.js-161b22?style=for-the-badge&logo=nextdotjs&logoColor=ffffff)
-![Node.js](https://img.shields.io/badge/Node.js-161b22?style=for-the-badge&logo=nodedotjs&logoColor=5fa04e)
-![Express.js](https://img.shields.io/badge/Express.js-161b22?style=for-the-badge&logo=express&logoColor=ffffff)
-![FastAPI](https://img.shields.io/badge/FastAPI-161b22?style=for-the-badge&logo=fastapi&logoColor=009688)
-
-**Databases**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161b22?style=for-the-badge&logo=postgresql&logoColor=4169e1)
-![MongoDB](https://img.shields.io/badge/MongoDB-161b22?style=for-the-badge&logo=mongodb&logoColor=47a248)
-![Supabase](https://img.shields.io/badge/Supabase-161b22?style=for-the-badge&logo=supabase&logoColor=3fcf8e)
-
-**Tools**
-
-![Git](https://img.shields.io/badge/Git-161b22?style=for-the-badge&logo=git&logoColor=f05032)
-![GitHub](https://img.shields.io/badge/GitHub-161b22?style=for-the-badge&logo=github&logoColor=ffffff)
-![Docker](https://img.shields.io/badge/Docker-161b22?style=for-the-badge&logo=docker&logoColor=2496ed)
+<table>
+  <tr>
+    <td width="160"><strong>Languages</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=py,cpp,js,ts&theme=dark" alt="Python, C++, JavaScript, TypeScript icons" height="38" />&nbsp;
+      <img src="https://img.shields.io/badge/SQL-111827?style=for-the-badge&logoColor=38bdf8" alt="SQL" height="28" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>AI / ML</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Machine%20Learning-111827?style=for-the-badge" alt="Machine Learning" height="28" />
+      <img src="https://img.shields.io/badge/Deep%20Learning-111827?style=for-the-badge" alt="Deep Learning" height="28" />
+      <img src="https://img.shields.io/badge/NLP-111827?style=for-the-badge" alt="Natural Language Processing" height="28" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Generative AI</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/LangChain-111827?style=for-the-badge&logo=langchain&logoColor=38bdf8" alt="LangChain" height="28" />
+      <img src="https://img.shields.io/badge/LangGraph-111827?style=for-the-badge" alt="LangGraph" height="28" />
+      <img src="https://img.shields.io/badge/Hugging%20Face-111827?style=for-the-badge&logo=huggingface&logoColor=ffd21e" alt="Hugging Face" height="28" />
+      <img src="https://img.shields.io/badge/RAG-111827?style=for-the-badge" alt="Retrieval-Augmented Generation" height="28" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Frontend</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=react,nextjs&theme=dark" alt="React.js and Next.js icons" height="38" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Backend</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=nodejs,express,fastapi&theme=dark" alt="Node.js, Express.js, and FastAPI icons" height="38" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Databases</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=postgres,mongodb,supabase&theme=dark" alt="PostgreSQL, MongoDB, and Supabase icons" height="38" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Cloud &amp; DevOps</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=git,github,docker,vercel&theme=dark" alt="Git, GitHub, Docker, and Vercel icons" height="38" />
+    </td>
+  </tr>
+</table>
 
 ---
 
 ### Featured Projects
 
-| Project | Description | Repository |
-| :--- | :--- | :--- |
-| **Carbon MRV Platform** | Carbon Measurement, Reporting, and Verification (MRV) platform. | [View Repo →](https://github.com/Haricodezz/carbon-mrv-platform) |
-| **FixNow** | Service desk and asset management platform. | [View Repo →](https://github.com/Haricodezz/FixNow) |
-| **StudyOS** | Multi-tenant study library management platform. | — |
-
----
-
-### GitHub Stats
-
 <div align="center">
 
-<img height="160" src="./assets/github-stats.svg" alt="Haricodezz GitHub contribution statistics" />&nbsp;&nbsp;<img height="160" src="https://streak-stats.demolab.com?user=Haricodezz&background=0d1117&border=30363d&stroke=30363d&ring=58a6ff&fire=58a6ff&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=58a6ff&sideLabels=8b949e&dates=8b949e" alt="Haricodezz GitHub contribution streak" />
+<table>
+  <tr>
+    <td align="center" width="33%" valign="top">
+      <a href="https://github.com/Haricodezz/carbon-mrv-platform">
+        <img src="./assets/project-carbon-mrv.svg" alt="Carbon MRV Platform — Carbon Measurement, Reporting, and Verification platform" width="100%" />
+      </a>
+      <br />
+      <a href="https://github.com/Haricodezz/carbon-mrv-platform"><img src="https://img.shields.io/badge/Code-GitHub-111827?style=flat-square&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="Carbon MRV Platform source code" /></a>&nbsp;
+      <a href="https://carbon-mrv-platform.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-111827?style=flat-square&logo=vercel&logoColor=38bdf8&labelColor=0b0f1a" alt="Carbon MRV Platform live demo" /></a>
+    </td>
+    <td align="center" width="33%" valign="top">
+      <a href="https://github.com/Haricodezz/FixNow">
+        <img src="./assets/project-fixnow.svg" alt="FixNow — Service desk and asset management platform" width="100%" />
+      </a>
+      <br />
+      <a href="https://github.com/Haricodezz/FixNow"><img src="https://img.shields.io/badge/Code-GitHub-111827?style=flat-square&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="FixNow source code" /></a>&nbsp;
+      <a href="https://fix-now-wheat.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-111827?style=flat-square&logo=vercel&logoColor=38bdf8&labelColor=0b0f1a" alt="FixNow live demo" /></a>
+    </td>
+    <td align="center" width="33%" valign="top">
+      <img src="./assets/project-studyos.svg" alt="StudyOS — Multi-tenant study library management platform" width="100%" />
+      <br />
+      <img src="https://img.shields.io/badge/Status-In%20Portfolio-111827?style=flat-square&labelColor=0b0f1a" alt="StudyOS repository link pending" />
+    </td>
+  </tr>
+</table>
 
 </div>
 
-### Top Languages
+<details>
+<summary><strong>More project details &amp; repository overview</strong></summary>
+
+<br />
+
+- **Carbon MRV Platform** — Carbon Measurement, Reporting, and Verification (MRV) platform. Primary repository languages include TypeScript, Python, CSS, Solidity, Dockerfile, and JavaScript. [Repository](https://github.com/Haricodezz/carbon-mrv-platform) · [Live Demo](https://carbon-mrv-platform.vercel.app)
+- **FixNow** — Service desk and asset management platform built with Next.js, TypeScript, CSS, and JavaScript. [Repository](https://github.com/Haricodezz/FixNow) · [Live Demo](https://fix-now-wheat.vercel.app)
+- **StudyOS** — Multi-tenant study library management platform. (Repository and live demo links will be added once public.)
+- Explore all public repositories: [github.com/Haricodezz?tab=repositories](https://github.com/Haricodezz?tab=repositories)
+
+</details>
+
+---
+
+### GitHub Analytics
 
 <div align="center">
 
-<img height="160" src="./assets/top-langs.svg" alt="Haricodezz top programming languages" />
+<img height="182" src="./assets/github-stats.svg" alt="Haricodezz GitHub contribution statistics generated via GitHub Actions" />&nbsp;&nbsp;<img height="182" src="./assets/top-langs.svg" alt="Haricodezz most used programming languages generated via GitHub Actions" />
+
+<br /><br />
+
+<img height="175" src="https://streak-stats.demolab.com?user=Haricodezz&background=0b0f1a&border=2a3150&stroke=2a3150&ring=a855f7&fire=38bdf8&currStreakNum=f8fafc&sideNums=f8fafc&currStreakLabel=a855f7&sideLabels=94a3b8&dates=94a3b8" alt="Haricodezz GitHub contribution streak stats" />
+
+<br /><br />
+
+<img width="96%" src="https://github-readme-activity-graph.vercel.app/graph?username=Haricodezz&bg_color=0b0f1a&color=94a3b8&line=a855f7&point=38bdf8&area=true&area_color=6d28d9&hide_border=false&border_color=2a3150&title_color=f8fafc" alt="Haricodezz GitHub contribution activity graph" />
+
+</div>
+
+<details>
+<summary><strong>About analytics &amp; widget reliability</strong></summary>
+
+<br />
+
+- **GitHub Stats &amp; Top Languages** are generated directly by [`.github/workflows/update-stats.yml`](./.github/workflows/update-stats.yml) using GitHub's native API and committed to `./assets/` daily, so they stay available even when public `github-readme-stats` instances are paused.
+- **Streak Stats** and **Activity Graph** are optional live external widgets; if either service is temporarily unavailable, the self-hosted cards above continue displaying core repository and language metrics.
+
+</details>
+
+---
+
+### Contribution Snake
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Haricodezz/Haricodezz/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Haricodezz/Haricodezz/output/github-snake.svg" />
+  <img alt="Haricodezz animated GitHub contribution snake" src="https://raw.githubusercontent.com/Haricodezz/Haricodezz/output/github-snake-dark.svg" width="100%" />
+</picture>
 
 </div>
 
 ---
 
-### Connect
+### Achievements &amp; Milestones
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-Haricodezz-161b22?style=for-the-badge&logo=github&logoColor=e6edf3&labelColor=0d1117)](https://github.com/Haricodezz)&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Hari%20Prakash%20Yadav-161b22?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzBhNjZjMiI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMCAxLTIuMDYzLTIuMDY1IDIuMDY0IDIuMDY0IDAgMSAxIDIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D&labelColor=0d1117)](https://www.linkedin.com/in/hari-prakash-yadav-27788a29b/)&nbsp;
-[![Email](https://img.shields.io/badge/Email-hariprakash7059%40gmail.com-161b22?style=for-the-badge&logo=gmail&logoColor=ea4335&labelColor=0d1117)](mailto:hariprakash7059@gmail.com)
+<img src="./assets/achievements.svg" alt="Genuine GitHub milestones generated live from Haricodezz account data" width="100%" />
+
+</div>
+
+---
+
+### Connect With Me
+
+<div align="center">
+
+<a href="https://github.com/Haricodezz"><img src="https://img.shields.io/badge/GitHub-Haricodezz-111827?style=for-the-badge&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="GitHub Haricodezz" /></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/hari-prakash-yadav-27788a29b/"><img src="https://img.shields.io/badge/LinkedIn-Hari%20Prakash%20Yadav-111827?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4YmRmOCI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMCAxLTIuMDYzLTIuMDY1IDIuMDY0IDIuMDY0IDAgMSAxIDIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D&labelColor=0b0f1a" alt="LinkedIn Hari Prakash Yadav" /></a>&nbsp;&nbsp;
+<a href="mailto:hariprakash7059@gmail.com"><img src="https://img.shields.io/badge/Email-hariprakash7059%40gmail.com-111827?style=for-the-badge&logo=gmail&logoColor=a855f7&labelColor=0b0f1a" alt="Email hariprakash7059@gmail.com" /></a>
+
+<br /><br />
+
+<img src="./assets/footer-quote.svg" alt="Building, learning, and growing — one commit at a time." width="560" />
 
 </div>

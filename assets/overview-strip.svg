@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="78" viewBox="0 0 900 78" role="img" aria-label="Live GitHub profile overview metrics">
+  <defs>
+    <linearGradient id="strip-bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f1526" />
+      <stop offset="50%" stop-color="#13192e" />
+      <stop offset="100%" stop-color="#0f1526" />
+    </linearGradient>
+    <linearGradient id="strip-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.5" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.5" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="77" rx="10" fill="url(#strip-bg)" stroke="url(#strip-accent)" />
+  
+  <text x="112.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#38bdf8">22</text>
+  <text x="112.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Public Repos</text><line x1="225.0" y1="18" x2="225.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="337.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#fbbf24">0</text>
+  <text x="337.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Total Stars</text><line x1="450.0" y1="18" x2="450.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="562.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#3b82f6">0</text>
+  <text x="562.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Total Forks</text><line x1="675.0" y1="18" x2="675.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="787.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#34d399">2024–Now</text>
+  <text x="787.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Active on GitHub</text>
+</svg>

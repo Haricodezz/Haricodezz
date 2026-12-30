@@ -90,11 +90,8 @@ Building intelligent AI systems, Generative AI & LLM applications, and scalable 
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-Haricodezz-161b22?style=for-the-badge&logo=github&logoColor=e6edf3&labelColor=0d1117)](https://github.com/Haricodezz)
-
-<!-- Optional: add your real links below when ready
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-161b22?style=for-the-badge&logo=linkedin&logoColor=0a66c2&labelColor=0d1117)](YOUR_LINKEDIN_URL)
-[![Email](https://img.shields.io/badge/Email-Contact-161b22?style=for-the-badge&logo=gmail&logoColor=ea4335&labelColor=0d1117)](mailto:YOUR_EMAIL)
--->
+[![GitHub](https://img.shields.io/badge/GitHub-Haricodezz-161b22?style=for-the-badge&logo=github&logoColor=e6edf3&labelColor=0d1117)](https://github.com/Haricodezz)&nbsp;
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Hari%20Prakash%20Yadav-161b22?style=for-the-badge&logo=linkedin&logoColor=0a66c2&labelColor=0d1117)](https://www.linkedin.com/in/hari-prakash-yadav-27788a29b/)&nbsp;
+[![Email](https://img.shields.io/badge/Email-hariprakash7059%40gmail.com-161b22?style=for-the-badge&logo=gmail&logoColor=ea4335&labelColor=0d1117)](mailto:hariprakash7059@gmail.com)
 
 </div>

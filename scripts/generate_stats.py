@@ -1,0 +1,324 @@
+"""Generate dark-mode GitHub profile stat SVGs using the GitHub API.
+
+Uses only the Python standard library so GitHub Actions runs fast with zero
+third-party dependencies.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+from xml.sax.saxutils import escape
+
+USERNAME = os.environ.get("GITHUB_USERNAME", "Haricodezz").strip()
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+OUT_DIR = Path(__file__).resolve().parent.parent / "assets"
+
+BG = "#0d1117"
+SURFACE = "#161b22"
+BORDER = "#30363d"
+ACCENT = "#58a6ff"
+TEXT = "#e6edf3"
+MUTED = "#8b949e"
+
+LANG_COLORS = {
+    "Python": "#3572A5",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "C++": "#f34b7d",
+    "C": "#555555",
+    "HTML": "#e34c26",
+    "CSS": "#663399",
+    "Jupyter Notebook": "#DA5B0B",
+    "Shell": "#89e051",
+    "SQL": "#e38c00",
+    "Java": "#b07219",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "PLpgSQL": "#336790",
+    "SCSS": "#c6538c",
+    "Dockerfile": "#384d54",
+    "Vue": "#41b883",
+    "Dart": "#00B4AB",
+    "Kotlin": "#A97BFF",
+    "Swift": "#F05138",
+    "PHP": "#4F5D95",
+    "Ruby": "#701516",
+}
+
+
+def api_get(url: str) -> Any:
+    headers = {
+        "User-Agent": f"{USERNAME}-profile-stats",
+        "Accept": "application/vnd.github+json",
+    }
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_graphql_contributions(username: str) -> dict[str, int]:
+    """Fetch contribution metrics via GraphQL when a GitHub token is present."""
+    if not TOKEN:
+        return {}
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          totalCommitContributions
+          restrictedContributionsCount
+          totalPullRequestContributions
+          totalIssueContributions
+        }
+        pullRequests(first: 1) {
+          totalCount
+        }
+        issues(first: 1) {
+          totalCount
+        }
+        repositoriesContributedTo(
+          first: 1
+          contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]
+        ) {
+          totalCount
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"login": username}}).encode(
+        "utf-8"
+    )
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "User-Agent": f"{username}-profile-stats",
+            "Authorization": f"Bearer {TOKEN}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        user = data.get("data", {}).get("user") or {}
+        cc = user.get("contributionsCollection") or {}
+        return {
+            "commits_year": int(cc.get("totalCommitContributions", 0))
+            + int(cc.get("restrictedContributionsCount", 0)),
+            "prs": int((user.get("pullRequests") or {}).get("totalCount", 0)),
+            "issues": int((user.get("issues") or {}).get("totalCount", 0)),
+            "contributed_to": int(
+                (user.get("repositoriesContributedTo") or {}).get("totalCount", 0)
+            ),
+        }
+    except (urllib.error.URLError, KeyError, ValueError) as exc:
+        print(f"Warning: GraphQL stats unavailable ({exc})", file=sys.stderr)
+        return {}
+
+
+def fetch_all_repos(username: str) -> list[dict[str, Any]]:
+    repos: list[dict[str, Any]] = []
+    page = 1
+    while True:
+        batch = api_get(
+            f"https://api.github.com/users/{username}/repos?per_page=100&page={page}&type=owner"
+        )
+        if not batch:
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return repos
+
+
+def fetch_languages(repos: list[dict[str, Any]]) -> list[tuple[str, int]]:
+    totals: dict[str, int] = {}
+    for repo in repos:
+        if repo.get("fork"):
+            continue
+        lang_url = repo.get("languages_url")
+        if not lang_url:
+            continue
+        try:
+            lang_map = api_get(lang_url)
+        except urllib.error.URLError as exc:
+            print(f"Warning: skipped languages for {repo.get('name')} ({exc})", file=sys.stderr)
+            continue
+        for lang, size in lang_map.items():
+            totals[lang] = totals.get(lang, 0) + int(size)
+    return sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
+
+
+def fmt_num(n: int) -> str:
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 10_000:
+        return f"{n / 1_000:.1f}k"
+    return f"{n:,}"
+
+
+def render_stats_svg(
+    username: str,
+    rows: list[tuple[str, str, str]],
+) -> str:
+    width = 450
+    row_h = 26
+    header_h = 54
+    height = max(175, header_h + len(rows) * row_h + 18)
+
+    items_svg = []
+    for i, (label, value, icon_path) in enumerate(rows):
+        y = header_h + i * row_h + 18
+        items_svg.append(
+            f"""
+    <g transform="translate(24, {y - 12})">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="{ACCENT}" aria-hidden="true">
+        {icon_path}
+      </svg>
+      <text x="26" y="12.5" class="label">{escape(label)}</text>
+      <text x="{width - 48}" y="12.5" text-anchor="end" class="value">{escape(value)}</text>
+    </g>"""
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(username)} GitHub Statistics">
+  <style>
+    .title {{ font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {ACCENT}; }}
+    .sub {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {MUTED}; }}
+    .label {{ font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {MUTED}; }}
+    .value {{ font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {TEXT}; }}
+  </style>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="{BG}" stroke="{BORDER}" />
+  <text x="24" y="32" class="title">{escape(username)}'s GitHub Stats</text>
+  <line x1="24" y1="44" x2="{width - 24}" y2="44" stroke="{SURFACE}" stroke-width="1" />
+  {''.join(items_svg)}
+</svg>
+"""
+
+
+def render_langs_svg(
+    username: str,
+    languages: list[tuple[str, int]],
+    max_langs: int = 6,
+) -> str:
+    width = 450
+    top = languages[:max_langs]
+    total_bytes = sum(size for _, size in top) or 1
+
+    bar_x = 24
+    bar_y = 54
+    bar_w = width - 48
+    bar_h = 10
+
+    segments = []
+    curr_x = float(bar_x)
+    for lang, size in top:
+        seg_w = (size / total_bytes) * bar_w
+        color = LANG_COLORS.get(lang, "#8b949e")
+        segments.append(
+            f'<rect x="{curr_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" fill="{color}" />'
+        )
+        curr_x += seg_w
+
+    legend_items = []
+    col_gap = 24
+    col_w = (width - 48 - col_gap) / 2
+    start_y = 88
+    row_h = 26
+    for idx, (lang, size) in enumerate(top):
+        col = idx % 2
+        row = idx // 2
+        x = 24 + col * (col_w + col_gap)
+        y = start_y + row * row_h
+        pct = (size / total_bytes) * 100
+        color = LANG_COLORS.get(lang, "#8b949e")
+        display_lang = lang if len(lang) <= 18 else lang[:16] + "..."
+        legend_items.append(
+            f"""
+    <g transform="translate({x:.1f}, {y})">
+      <circle cx="5" cy="-4" r="4.5" fill="{color}" />
+      <text x="16" y="0" class="label">{escape(display_lang)}</text>
+      <text x="{col_w:.1f}" y="0" text-anchor="end" class="pct">{pct:.1f}%</text>
+    </g>"""
+        )
+
+    rows_count = (len(top) + 1) // 2
+    height = max(165, start_y + rows_count * row_h + 12)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(username)} Top Languages">
+  <defs>
+    <clipPath id="lang-bar">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" />
+    </clipPath>
+  </defs>
+  <style>
+    .title {{ font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {ACCENT}; }}
+    .label {{ font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {TEXT}; }}
+    .pct {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {MUTED}; }}
+  </style>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="6" fill="{BG}" stroke="{BORDER}" />
+  <text x="24" y="32" class="title">Top Languages</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{SURFACE}" />
+  <g clip-path="url(#lang-bar)">
+    {''.join(segments)}
+  </g>
+  {''.join(legend_items)}
+</svg>
+"""
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    user = api_get(f"https://api.github.com/users/{USERNAME}")
+    repos = fetch_all_repos(USERNAME)
+    own_repos = [r for r in repos if not r.get("fork")]
+
+    total_stars = sum(int(r.get("stargazers_count", 0)) for r in own_repos)
+    total_forks = sum(int(r.get("forks_count", 0)) for r in own_repos)
+    public_repos = int(user.get("public_repos", len(repos)))
+    followers = int(user.get("followers", 0))
+    created_year = str(user.get("created_at", ""))[:4]
+
+    gql = fetch_graphql_contributions(USERNAME)
+
+    icon_repo = '<path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>'
+    icon_star = '<path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>'
+    icon_fork = '<path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>'
+    icon_people = '<path d="M2 5.5a3.5 3.5 0 1 1 5.898 2.549 5.508 5.508 0 0 1 3.034 4.084.75.75 0 1 1-1.482.235 4 4 0 0 0-7.9 0 .75.75 0 0 1-1.482-.236A5.507 5.507 0 0 1 3.102 8.05 3.493 3.493 0 0 1 2 5.5ZM11 4a3.001 3.001 0 0 1 2.22 5.018 5.01 5.01 0 0 1 2.56 3.012.749.749 0 0 1-.885.954.752.752 0 0 1-.549-.514 3.507 3.507 0 0 0-2.522-2.372.75.75 0 0 1-.574-.73v-.352a.75.75 0 0 1 .416-.672A1.5 1.5 0 0 0 11 5.5.75.75 0 0 1 11 4Zm-5.5-.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 3.5Z"/>'
+    icon_commit = '<path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>'
+    icon_pr = '<path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>'
+    icon_cal = '<path d="M4.75 0a.75.75 0 0 1 .75.75V2h5V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 0 1 4.75 0ZM2.5 7.5v6.75c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V7.5Zm10.75-4H2.75a.25.25 0 0 0-.25.25V6h11V3.75a.25.25 0 0 0-.25-.25Z"/>'
+
+    rows: list[tuple[str, str, str]] = [
+        ("Public Repositories", fmt_num(public_repos), icon_repo),
+        ("Total Stars Earned", fmt_num(total_stars), icon_star),
+        ("Total Forks", fmt_num(total_forks), icon_fork),
+        ("Followers", fmt_num(followers), icon_people),
+    ]
+    if gql:
+        rows.insert(0, ("Commits (Last 12 Months)", fmt_num(gql["commits_year"]), icon_commit))
+        rows.append(("Pull Requests", fmt_num(gql["prs"]), icon_pr))
+    elif created_year:
+        rows.append(("On GitHub Since", created_year, icon_cal))
+
+    languages = fetch_languages(own_repos)
+
+    (OUT_DIR / "github-stats.svg").write_text(
+        render_stats_svg(USERNAME, rows), encoding="utf-8"
+    )
+    (OUT_DIR / "top-langs.svg").write_text(
+        render_langs_svg(USERNAME, languages, max_langs=6), encoding="utf-8"
+    )
+    print(f"Generated SVGs in {OUT_DIR} ({len(own_repos)} repos, {len(languages)} languages)")
+
+
+if __name__ == "__main__":
+    main()

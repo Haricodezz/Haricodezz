@@ -273,54 +273,51 @@ def render_langs_svg(
     max_langs: int = 6,
 ) -> str:
     width = 450
+    height = 226
     top = languages[:max_langs]
     total_bytes = sum(size for _, size in top) or 1
 
-    bar_x = 24
-    bar_y = 56
-    bar_w = width - 48
-    bar_h = 10
-
-    segments = []
-    curr_x = float(bar_x)
-    for lang, size in top:
-        seg_w = (size / total_bytes) * bar_w
-        color = LANG_COLORS.get(lang, "#94a3b8")
-        segments.append(
-            f'<rect x="{curr_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" fill="{color}" />'
-        )
-        curr_x += seg_w
-
+    # Left-side legend
     legend_items = []
-    col_gap = 24
-    col_w = (width - 48 - col_gap) / 2
-    start_y = 96
-    row_h = 28
+    start_y = 74
+    row_h = 25
     for idx, (lang, size) in enumerate(top):
-        col = idx % 2
-        row = idx // 2
-        x = 24 + col * (col_w + col_gap)
-        y = start_y + row * row_h
+        y = start_y + idx * row_h
         pct = (size / total_bytes) * 100
         color = LANG_COLORS.get(lang, "#94a3b8")
-        display_lang = lang if len(lang) <= 18 else lang[:16] + "..."
+        display_lang = lang if len(lang) <= 15 else lang[:13] + "..."
         legend_items.append(
             f"""
-    <g transform="translate({x:.1f}, {y})">
-      <circle cx="5" cy="-4" r="4.5" fill="{color}" />
-      <text x="16" y="0" class="label">{escape(display_lang)}</text>
-      <text x="{col_w:.1f}" y="0" text-anchor="end" class="pct">{pct:.1f}%</text>
+    <g transform="translate(24, {y})">
+      <rect x="0" y="-10" width="11" height="11" rx="3" fill="{color}" />
+      <text x="20" y="0" class="label">{escape(display_lang)}</text>
+      <text x="196" y="0" text-anchor="end" class="pct">{pct:.1f}%</text>
     </g>"""
         )
 
-    rows_count = (len(top) + 1) // 2
-    height = max(195, start_y + rows_count * row_h + 18)
+    # Right-side donut chart
+    cx, cy, r = 332.0, 128.0, 58.0
+    circ = 2 * math.pi * r
+    gap = 2.5 if len(top) > 1 else 0.0
+    donut_segments = []
+    offset = 0.0
+    for lang, size in top:
+        seg = (size / total_bytes) * circ
+        draw = max(1.5, seg - gap)
+        color = LANG_COLORS.get(lang, "#94a3b8")
+        donut_segments.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" '
+            f'stroke-width="24" stroke-dasharray="{draw:.2f} {circ:.2f}" '
+            f'stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 {cx} {cy})" />'
+        )
+        offset += seg
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(username)} Top Languages">
+    top_name = top[0][0] if top else "—"
+    if len(top_name) > 10:
+        top_name = top_name[:9] + "…"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(username)} Top Languages Donut Chart">
   <defs>
-    <clipPath id="lang-bar">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" />
-    </clipPath>
     <linearGradient id="lg-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0f1526" />
       <stop offset="100%" stop-color="#14192e" />
@@ -343,12 +340,12 @@ def render_langs_svg(
     <rect x="0" y="0" width="{width}" height="3" fill="url(#lg-top)" />
   </g>
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="none" stroke="{BORDER}" />
-  <text x="24" y="33" class="title">Most Used Languages</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{SURFACE}" />
-  <g clip-path="url(#lang-bar)">
-    {''.join(segments)}
-  </g>
+  <text x="24" y="33" class="title">Top Languages</text>
+  <line x1="24" y1="45" x2="{width - 24}" y2="45" stroke="{SURFACE}" stroke-width="1" />
   {''.join(legend_items)}
+  <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{SURFACE}" stroke-width="24" />
+  {''.join(donut_segments)}
+  <text x="{cx}" y="{cy + 4}" text-anchor="middle" font-family='{FONT}' font-size="11.5" font-weight="700" fill="{TEXT}">{escape(top_name)}</text>
 </svg>
 """
 

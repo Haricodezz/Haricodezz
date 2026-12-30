@@ -264,6 +264,24 @@ def build_footer_quote_svg() -> None:
     print("Generated assets/footer-quote.svg")
 
 
+def build_divider_svg() -> None:
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="4" viewBox="0 0 900 4" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="div-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{BG}" stop-opacity="0" />
+      <stop offset="15%" stop-color="{PURPLE}" />
+      <stop offset="50%" stop-color="{BLUE}" />
+      <stop offset="85%" stop-color="{CYAN}" />
+      <stop offset="100%" stop-color="{BG}" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="1" width="900" height="2" rx="1" fill="url(#div-grad)" />
+</svg>
+"""
+    (ASSETS / "divider.svg").write_text(svg, encoding="utf-8")
+    print("Generated assets/divider.svg")
+
+
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     build_avatar_svg()
@@ -271,6 +289,7 @@ def main() -> None:
     build_hero_code_svg()
     build_project_cards()
     build_footer_quote_svg()
+    build_divider_svg()
 
 
 if __name__ == "__main__":

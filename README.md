@@ -215,7 +215,7 @@
 <div align="center">
 
 <a href="https://leetcode.com/u/Haricodezz/">
-  <img src="./assets/leetcode-stats.svg" alt="Live LeetCode statistics for Haricodezz auto-updated daily via GitHub Actions" width="100%" />
+  <img src="./assets/leetcode-stats.svg" alt="LeetCode question count badges and recent 2-month green activity heatmap for Haricodezz" width="100%" />
 </a>
 
 <br />
@@ -226,19 +226,6 @@
 </sub>
 
 </div>
-
-<details>
-<summary><strong>View live LeetCode heatmap card</strong></summary>
-
-<br />
-
-<div align="center">
-  <a href="https://leetcode.com/u/Haricodezz/">
-    <img src="https://leetcard.jacoblin.cool/Haricodezz?theme=dark&ext=heatmap&border=0&radius=10" alt="Live LeetCode submission heatmap for Haricodezz" width="540" />
-  </a>
-</div>
-
-</details>
 
 ---
 

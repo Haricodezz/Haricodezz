@@ -13,6 +13,8 @@ zero third-party dependencies.
 
 from __future__ import annotations
 
+import calendar
+import datetime as dt
 import json
 import math
 import os
@@ -382,15 +384,16 @@ def fetch_leetcode_stats(username: str) -> dict[str, Any]:
     """Fetch public LeetCode profile stats via GraphQL (no auth required)."""
     query = """
     query($u: String!) {
-      allQuestionsCount { difficulty count }
       matchedUser(username: $u) {
         username
-        profile { ranking }
         submitStatsGlobal {
-          acSubmissionNum { difficulty count submissions }
-          totalSubmissionNum { difficulty count submissions }
+          acSubmissionNum { difficulty count }
         }
-        userCalendar { streak totalActiveDays }
+        userCalendar {
+          streak
+          totalActiveDays
+          submissionCalendar
+        }
       }
     }
     """
@@ -411,50 +414,107 @@ def fetch_leetcode_stats(username: str) -> dict[str, Any]:
     if not matched:
         raise ValueError(f"LeetCode user not found: {username}")
 
-    totals = {
-        row["difficulty"]: int(row["count"])
-        for row in (data.get("data") or {}).get("allQuestionsCount", [])
-    }
     ac_rows = {
-        row["difficulty"]: (int(row["count"]), int(row["submissions"]))
+        row["difficulty"]: int(row["count"])
         for row in (matched.get("submitStatsGlobal") or {}).get("acSubmissionNum", [])
     }
-    all_rows = {
-        row["difficulty"]: (int(row["count"]), int(row["submissions"]))
-        for row in (matched.get("submitStatsGlobal") or {}).get("totalSubmissionNum", [])
-    }
-    ac_subs = ac_rows.get("All", (0, 0))[1]
-    total_subs = all_rows.get("All", (0, 0))[1]
-    acc_rate = (ac_subs / total_subs * 100.0) if total_subs else 0.0
     cal = matched.get("userCalendar") or {}
+    raw_cal = cal.get("submissionCalendar") or "{}"
+    parsed_cal = json.loads(raw_cal) if isinstance(raw_cal, str) else raw_cal
+    daily_counts: dict[str, int] = {}
+    for ts_str, count in parsed_cal.items():
+        day_str = dt.datetime.fromtimestamp(
+            int(ts_str), tz=dt.timezone.utc
+        ).strftime("%Y-%m-%d")
+        daily_counts[day_str] = daily_counts.get(day_str, 0) + int(count)
 
     return {
         "username": matched.get("username", username),
-        "solved": ac_rows.get("All", (0, 0))[0],
-        "easy": ac_rows.get("Easy", (0, 0))[0],
-        "medium": ac_rows.get("Medium", (0, 0))[0],
-        "hard": ac_rows.get("Hard", (0, 0))[0],
-        "total_easy": max(1, totals.get("Easy", 1)),
-        "total_medium": max(1, totals.get("Medium", 1)),
-        "total_hard": max(1, totals.get("Hard", 1)),
-        "ranking": int((matched.get("profile") or {}).get("ranking", 0)),
-        "acceptance": acc_rate,
+        "solved": ac_rows.get("All", 0),
+        "easy": ac_rows.get("Easy", 0),
+        "medium": ac_rows.get("Medium", 0),
+        "hard": ac_rows.get("Hard", 0),
         "streak": int(cal.get("streak", 0)),
         "active_days": int(cal.get("totalActiveDays", 0)),
+        "daily_counts": daily_counts,
     }
+
+
+def _lc_heat_color(count: int) -> str:
+    if count <= 0:
+        return "#182036"
+    if count <= 2:
+        return "#0e4429"
+    if count <= 5:
+        return "#006d32"
+    if count <= 10:
+        return "#26a641"
+    return "#39d353"
+
+
+def _render_month_grid(
+    year: int,
+    month: int,
+    daily_counts: dict[str, int],
+    today: dt.date,
+    origin_x: float,
+    origin_y: float,
+) -> tuple[str, int, float]:
+    """Render a Sun-Sat monthly green-box heatmap. Returns (svg, month_subs, width)."""
+    cell = 14
+    gap = 4
+    step = cell + gap
+    cal = calendar.Calendar(firstweekday=6)  # Sunday first
+    weeks = cal.monthdatescalendar(year, month)
+
+    month_name = f"{calendar.month_abbr[month]} {year}"
+    rects: list[str] = []
+    month_subs = 0
+
+    for w_idx, week in enumerate(weeks):
+        for d_idx, day in enumerate(week):
+            if day.month != month:
+                continue
+            ds = day.isoformat()
+            count = daily_counts.get(ds, 0)
+            is_future = day > today
+            if not is_future:
+                month_subs += count
+            x = origin_x + w_idx * step
+            y = origin_y + 18 + d_idx * step
+            if is_future:
+                fill = "#13192e"
+                stroke = f' stroke="{BORDER}" stroke-opacity="0.35"'
+                tip = f"{ds}: upcoming"
+            else:
+                fill = _lc_heat_color(count)
+                stroke = f' stroke="{BORDER}" stroke-opacity="0.6"' if count == 0 else ""
+                label = "submission" if count == 1 else "submissions"
+                tip = f"{ds}: {count} {label}"
+            rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="3" fill="{fill}"{stroke}><title>{escape(tip)}</title></rect>'
+            )
+
+    grid_w = len(weeks) * step - gap
+    header = (
+        f'<text x="{origin_x:.1f}" y="{origin_y + 8:.1f}" font-family=\'{FONT}\' '
+        f'font-size="11.5" font-weight="600" fill="{SUB}">{escape(month_name)}</text>'
+    )
+    return header + "".join(rects), month_subs, float(grid_w)
 
 
 def render_leetcode_svg(stats: dict[str, Any]) -> str:
     width = 900
-    height = 192
+    height = 242
     solved = stats["solved"]
     easy = stats["easy"]
     medium = stats["medium"]
     hard = stats["hard"]
     denom = max(1, solved)
+    daily_counts: dict[str, int] = stats.get("daily_counts", {})
 
     # Multi-segment donut ring
-    cx, cy, r = 108.0, 108.0, 56.0
+    cx, cy, r = 104.0, 134.0, 54.0
     circ = 2 * math.pi * r
     gap = 4.0 if sum(x > 0 for x in (easy, medium, hard)) > 1 else 0.0
     ring_segments = []
@@ -472,56 +532,67 @@ def render_leetcode_svg(stats: dict[str, Any]) -> str:
         )
         offset += seg
 
-    # Difficulty progress bars
-    bar_x = 228
-    bar_w = 340
-    bars_svg = []
-    for i, (label, val, total, color) in enumerate(
+    # Clean Question Count Badges
+    badge_x = 194
+    badge_w = 248
+    badge_h = 38
+    badges_svg = []
+    for i, (label, val, color) in enumerate(
         [
-            ("Easy", easy, stats["total_easy"], GREEN),
-            ("Medium", medium, stats["total_medium"], AMBER),
-            ("Hard", hard, stats["total_hard"], "#f43f5e"),
+            ("Easy", easy, GREEN),
+            ("Medium", medium, AMBER),
+            ("Hard", hard, "#f43f5e"),
         ]
     ):
-        y = 70 + i * 40
-        fill_w = max(4.0, (val / max(1, total)) * bar_w) if val > 0 else 0.0
-        pct = (val / max(1, total)) * 100
-        bars_svg.append(
+        by = 74 + i * 48
+        badges_svg.append(
             f"""
   <g>
-    <text x="{bar_x}" y="{y}" font-family='{FONT}' font-size="12.5" font-weight="600" fill="{color}">{label}</text>
-    <text x="{bar_x + bar_w}" y="{y}" text-anchor="end" font-family='{FONT}' font-size="12" fill="{SUB}">{val:,} <tspan fill="{MUTED}">/ {total:,} ({pct:.1f}%)</tspan></text>
-    <rect x="{bar_x}" y="{y + 8}" width="{bar_w}" height="8" rx="4" fill="{SURFACE}" />
-    <rect x="{bar_x}" y="{y + 8}" width="{fill_w:.2f}" height="8" rx="4" fill="{color}" />
+    <rect x="{badge_x}" y="{by}" width="{badge_w}" height="{badge_h}" rx="8" fill="#13192e" stroke="{color}" stroke-opacity="0.45" />
+    <rect x="{badge_x}" y="{by}" width="5" height="{badge_h}" rx="2.5" fill="{color}" />
+    <circle cx="{badge_x + 22}" cy="{by + badge_h / 2:.1f}" r="4.5" fill="{color}" />
+    <text x="{badge_x + 36}" y="{by + 24}" font-family='{FONT}' font-size="13.5" font-weight="600" fill="{SUB}">{label}</text>
+    <text x="{badge_x + badge_w - 16}" y="{by + 25}" text-anchor="end" font-family='{FONT}' font-size="16" font-weight="800" fill="{TEXT}">{val:,}</text>
   </g>"""
         )
 
-    # Right 2x2 KPI tiles
-    rank_str = f"#{fmt_num(stats['ranking'])}" if stats["ranking"] else "—"
-    tiles = [
-        (f"{stats['acceptance']:.1f}%", "Acceptance", CYAN),
-        (f"{stats['streak']} days", "Current Streak", PURPLE),
-        (f"{stats['active_days']}", "Active Days", GREEN),
-        (rank_str, "Global Rank", AMBER),
-    ]
-    tiles_svg = []
-    tx0, ty0, tw, th, tgap = 602, 54, 130, 56, 14
-    for idx, (tval, tlabel, tcolor) in enumerate(tiles):
-        col = idx % 2
-        row = idx // 2
-        tx = tx0 + col * (tw + tgap)
-        ty = ty0 + row * (th + tgap)
-        tiles_svg.append(
-            f"""
-  <g>
-    <rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="8" fill="#13192e" stroke="{BORDER}" />
-    <text x="{tx + tw / 2:.1f}" y="{ty + 26}" text-anchor="middle" font-family='{FONT}' font-size="16" font-weight="800" fill="{tcolor}">{escape(tval)}</text>
-    <text x="{tx + tw / 2:.1f}" y="{ty + 44}" text-anchor="middle" font-family='{FONT}' font-size="10.5" font-weight="500" fill="{MUTED}">{escape(tlabel)}</text>
-  </g>"""
-        )
+    # Recent 2-month green-box heatmap (previous month + current month), centered in right panel
+    today = dt.datetime.now(dt.timezone.utc).date()
+    if today.month == 1:
+        prev_year, prev_month = today.year - 1, 12
+    else:
+        prev_year, prev_month = today.year, today.month - 1
 
-    med_hard_pct = ((medium + hard) / denom) * 100.0
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="LeetCode stats for {escape(stats['username'])}: {solved} solved">
+    cal_obj = calendar.Calendar(firstweekday=6)
+    prev_weeks = len(cal_obj.monthdatescalendar(prev_year, prev_month))
+    curr_weeks = len(cal_obj.monthdatescalendar(today.year, today.month))
+    month_gap = 44
+    prev_est_w = prev_weeks * 18 - 4
+    curr_est_w = curr_weeks * 18 - 4
+    total_grid_w = prev_est_w + month_gap + curr_est_w
+    panel_left = 478
+    panel_w = width - panel_left
+    start_x = panel_left + (panel_w - total_grid_w) / 2
+
+    prev_svg, prev_subs, prev_w = _render_month_grid(
+        prev_year, prev_month, daily_counts, today, start_x, 60
+    )
+    curr_x = start_x + prev_w + month_gap
+    curr_svg, curr_subs, _ = _render_month_grid(
+        today.year, today.month, daily_counts, today, curr_x, 60
+    )
+    recent_total = prev_subs + curr_subs
+
+    # Legend at bottom-right
+    leg_y = 222
+    leg_colors = ["#182036", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    leg_x0 = 768
+    leg_boxes = "".join(
+        f'<rect x="{leg_x0 + i * 14}" y="{leg_y - 9}" width="10" height="10" rx="2" fill="{c}" stroke="{BORDER}" stroke-opacity="0.4" />'
+        for i, c in enumerate(leg_colors)
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="LeetCode stats for {escape(stats['username'])}: {solved} solved ({easy} Easy, {medium} Medium, {hard} Hard)">
   <defs>
     <linearGradient id="lc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0f1526" />
@@ -530,7 +601,7 @@ def render_leetcode_svg(stats: dict[str, Any]) -> str:
     <linearGradient id="lc-top" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffa116" />
       <stop offset="50%" stop-color="{PURPLE}" />
-      <stop offset="100%" stop-color="{CYAN}" />
+      <stop offset="100%" stop-color="#39d353" />
     </linearGradient>
     <clipPath id="lc-clip">
       <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" />
@@ -543,24 +614,31 @@ def render_leetcode_svg(stats: dict[str, Any]) -> str:
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="none" stroke="{BORDER}" />
 
   <!-- Header -->
-  <text x="24" y="32" font-family='{FONT}' font-size="15.5" font-weight="700" fill="{TEXT}">LeetCode Problem Solving</text>
-  <text x="876" y="31" text-anchor="end" font-family='{FONT}' font-size="11.5" font-weight="600" fill="{MUTED}">@{escape(stats['username'])}  &#183;  {med_hard_pct:.0f}% Medium / Hard</text>
-  <line x1="24" y1="42" x2="876" y2="42" stroke="{SURFACE}" stroke-width="1" />
+  <text x="24" y="31" font-family='{FONT}' font-size="15.5" font-weight="700" fill="{TEXT}">LeetCode Problem Solving</text>
+  <text x="876" y="31" text-anchor="end" font-family='{FONT}' font-size="11.5" font-weight="600" fill="{MUTED}">@{escape(stats['username'])}  &#183;  {stats['streak']}d streak  &#183;  {stats['active_days']} active days</text>
+  <line x1="24" y1="43" x2="876" y2="43" stroke="{SURFACE}" stroke-width="1" />
 
-  <!-- Progress Ring -->
+  <!-- Left: Donut Ring -->
   <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{SURFACE}" stroke-width="11" />
   {''.join(ring_segments)}
   <text x="{cx}" y="{cy + 4}" text-anchor="middle" font-family='{FONT}' font-size="26" font-weight="800" fill="{TEXT}">{solved:,}</text>
   <text x="{cx}" y="{cy + 22}" text-anchor="middle" font-family='{FONT}' font-size="10.5" font-weight="600" fill="{MUTED}">SOLVED</text>
 
-  <!-- Difficulty Bars -->
-  {''.join(bars_svg)}
+  <!-- Left: Question Count Badges -->
+  {''.join(badges_svg)}
 
   <!-- Vertical divider -->
-  <line x1="585" y1="54" x2="585" y2="176" stroke="{BORDER}" stroke-width="1" />
+  <line x1="478" y1="56" x2="478" y2="212" stroke="{BORDER}" stroke-width="1" />
 
-  <!-- KPI Tiles -->
-  {''.join(tiles_svg)}
+  <!-- Right: Recent 2-Month Green-Box Activity -->
+  <g>
+    {prev_svg}
+    {curr_svg}
+  </g>
+  <text x="514" y="{leg_y}" font-family='{FONT}' font-size="11" fill="{MUTED}">{recent_total:,} submissions in recent 2 months</text>
+  <text x="{leg_x0 - 6}" y="{leg_y}" text-anchor="end" font-family='{FONT}' font-size="10.5" fill="{MUTED}">Less</text>
+  {leg_boxes}
+  <text x="{leg_x0 + 5 * 14 + 4}" y="{leg_y}" font-family='{FONT}' font-size="10.5" fill="{MUTED}">More</text>
 </svg>
 """
 

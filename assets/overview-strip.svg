@@ -13,12 +13,14 @@
   </defs>
   <rect x="0.5" y="0.5" width="899" height="77" rx="10" fill="url(#strip-bg)" stroke="url(#strip-accent)" />
   
-  <text x="112.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#38bdf8">22</text>
-  <text x="112.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Public Repos</text><line x1="225.0" y1="18" x2="225.0" y2="60" stroke="#2a3150" stroke-width="1" />
-  <text x="337.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#fbbf24">0</text>
-  <text x="337.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Total Stars</text><line x1="450.0" y1="18" x2="450.0" y2="60" stroke="#2a3150" stroke-width="1" />
-  <text x="562.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#3b82f6">0</text>
-  <text x="562.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Total Forks</text><line x1="675.0" y1="18" x2="675.0" y2="60" stroke="#2a3150" stroke-width="1" />
-  <text x="787.5" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#34d399">2024–Now</text>
-  <text x="787.5" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Active on GitHub</text>
+  <text x="90.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#a855f7">501</text>
+  <text x="90.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Contributions (1Y)</text><line x1="180.0" y1="18" x2="180.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="270.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#38bdf8">22</text>
+  <text x="270.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Public Repos</text><line x1="360.0" y1="18" x2="360.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="450.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#fbbf24">0</text>
+  <text x="450.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Total Stars</text><line x1="540.0" y1="18" x2="540.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="630.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#3b82f6">0</text>
+  <text x="630.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Total Forks</text><line x1="720.0" y1="18" x2="720.0" y2="60" stroke="#2a3150" stroke-width="1" />
+  <text x="810.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#34d399">2024–Now</text>
+  <text x="810.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Active on GitHub</text>
 </svg>

@@ -1,8 +1,18 @@
 <div align="center">
 
-<img src="./assets/hero-banner.svg" alt="Hi, I'm Hari Prakash Yadav — M.Tech Advanced Computing, MANIT Bhopal, Bhopal, India" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Hi, I'm Hari Prakash Yadav — M.Tech Advanced Computing (MANIT Bhopal), B.Tech CSE (BPMCE), Bhopal, India" width="100%" />
 
-<br />
+<sub>
+  <a href="#about-me">About</a> &nbsp;&#183;&nbsp;
+  <a href="#technology-stack">Tech Stack</a> &nbsp;&#183;&nbsp;
+  <a href="#featured-projects">Projects</a> &nbsp;&#183;&nbsp;
+  <a href="#github-analytics">Analytics</a> &nbsp;&#183;&nbsp;
+  <a href="#problem-solving--dsa">DSA &amp; LeetCode</a> &nbsp;&#183;&nbsp;
+  <a href="#contribution-snake">Snake</a> &nbsp;&#183;&nbsp;
+  <a href="#connect-with-me">Connect</a>
+</sub>
+
+<br /><br />
 
 <table>
   <tr>
@@ -15,12 +25,14 @@
       </a>
       <p>
         <strong>M.Tech Advanced Computing</strong> · MANIT Bhopal<br />
+        <strong>B.Tech in CSE</strong> · BPMCE<br />
         <strong>Location:</strong> Bhopal, India
       </p>
       <p>Building intelligent AI systems, Generative AI &amp; LLM applications, and scalable full-stack software.</p>
       <p>
-        <a href="https://github.com/Haricodezz"><img src="https://img.shields.io/badge/GitHub-Haricodezz-111827?style=for-the-badge&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="GitHub profile Haricodezz" /></a>&nbsp;
+        <a href="https://github.com/Haricodezz"><img src="https://img.shields.io/badge/GitHub-Profile-111827?style=for-the-badge&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="GitHub profile Haricodezz" /></a>&nbsp;
         <a href="https://www.linkedin.com/in/hari-prakash-yadav-27788a29b/"><img src="https://img.shields.io/badge/LinkedIn-Connect-111827?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4YmRmOCI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMCAxLTIuMDYzLTIuMDY1IDIuMDY0IDIuMDY0IDAgMSAxIDIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D&labelColor=0b0f1a" alt="LinkedIn profile" /></a>&nbsp;
+        <a href="https://leetcode.com/u/Haricodezz/"><img src="https://img.shields.io/badge/LeetCode-DSA-111827?style=for-the-badge&logo=leetcode&logoColor=ffa116&labelColor=0b0f1a" alt="LeetCode profile Haricodezz" /></a>&nbsp;
         <a href="mailto:hariprakash7059@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-111827?style=for-the-badge&logo=gmail&logoColor=a855f7&labelColor=0b0f1a" alt="Email Hari Prakash Yadav" /></a>
       </p>
     </td>
@@ -38,20 +50,23 @@
 
 ---
 
+### About Me
+
 <table>
   <tr>
-    <td valign="top" width="52%">
-      <h3>About Me</h3>
+    <td valign="top" width="54%">
+      <h4>Profile &amp; Education</h4>
       <ul>
-        <li><strong>Education:</strong> M.Tech Advanced Computing, MANIT Bhopal</li>
+        <li><strong>M.Tech Advanced Computing</strong> — MANIT Bhopal</li>
+        <li><strong>B.Tech in CSE</strong> — BPMCE</li>
         <li><strong>Location:</strong> Bhopal, India</li>
         <li><strong>Career Focus:</strong> AI Engineering, Generative AI &amp; LLM Engineering, and Software Development (SDE)</li>
-        <li><strong>Interests:</strong> Applied ML, deep learning, NLP, retrieval-augmented generation (RAG), and full-stack web engineering</li>
-        <li><strong>Learning Goal:</strong> Shipping production-ready LLM workflows backed by clean system design and strong algorithmic foundations</li>
+        <li><strong>Interests:</strong> Applied ML, deep learning, NLP, RAG, and full-stack web engineering</li>
+        <li><strong>Learning Goal:</strong> Shipping production-ready LLM systems backed by clean system design and strong C++ DSA foundations</li>
       </ul>
     </td>
-    <td valign="top" width="48%">
-      <h3>Currently Exploring</h3>
+    <td valign="top" width="46%">
+      <h4>Currently Exploring</h4>
       <ul>
         <li>LLM Engineering</li>
         <li>RAG and AI Agents</li>
@@ -158,7 +173,7 @@
 
 <br />
 
-- **Carbon MRV Platform** — Carbon Measurement, Reporting, and Verification (MRV) platform. Primary repository languages include TypeScript, Python, CSS, Solidity, Dockerfile, and JavaScript. [Repository](https://github.com/Haricodezz/carbon-mrv-platform) · [Live Demo](https://carbon-mrv-platform.vercel.app)
+- **Carbon MRV Platform** — Carbon Measurement, Reporting, and Verification (MRV) platform. Repository languages include TypeScript, Python, CSS, Solidity, Dockerfile, and JavaScript. [Repository](https://github.com/Haricodezz/carbon-mrv-platform) · [Live Demo](https://carbon-mrv-platform.vercel.app)
 - **FixNow** — Service desk and asset management platform built with Next.js, TypeScript, CSS, and JavaScript. [Repository](https://github.com/Haricodezz/FixNow) · [Live Demo](https://fix-now-wheat.vercel.app)
 - **StudyOS** — Multi-tenant study library management platform. (Repository and live demo links will be added once public.)
 - Explore all public repositories: [github.com/Haricodezz?tab=repositories](https://github.com/Haricodezz?tab=repositories)
@@ -188,8 +203,40 @@
 
 <br />
 
-- **GitHub Stats &amp; Top Languages** are generated directly by [`.github/workflows/update-stats.yml`](./.github/workflows/update-stats.yml) using GitHub's native API and committed to `./assets/` daily, so they stay available even when public `github-readme-stats` instances are paused.
-- **Streak Stats** and **Activity Graph** are optional live external widgets; if either service is temporarily unavailable, the self-hosted cards above continue displaying core repository and language metrics.
+- **GitHub Stats, Top Languages &amp; LeetCode Stats** are generated directly by [`.github/workflows/update-stats.yml`](./.github/workflows/update-stats.yml) and committed to `./assets/` daily, so they stay available even when public third-party stat instances are paused.
+- **Streak Stats** and **Activity Graph** are optional live external widgets; if either service is temporarily unavailable, the self-hosted cards continue displaying core metrics cleanly.
+
+</details>
+
+---
+
+### Problem Solving &amp; DSA
+
+<div align="center">
+
+<a href="https://leetcode.com/u/Haricodezz/">
+  <img src="./assets/leetcode-stats.svg" alt="Live LeetCode statistics for Haricodezz auto-updated daily via GitHub Actions" width="100%" />
+</a>
+
+<br />
+
+<sub>
+  <a href="https://leetcode.com/u/Haricodezz/"><strong>View LeetCode Profile &#8594;</strong></a> &nbsp;&nbsp;&#183;&nbsp;&nbsp;
+  <a href="https://github.com/Haricodezz/DSA"><strong>Browse DSA Repository &#8594;</strong></a>
+</sub>
+
+</div>
+
+<details>
+<summary><strong>View live LeetCode heatmap card</strong></summary>
+
+<br />
+
+<div align="center">
+  <a href="https://leetcode.com/u/Haricodezz/">
+    <img src="https://leetcard.jacoblin.cool/Haricodezz?theme=dark&ext=heatmap&border=0&radius=10" alt="Live LeetCode submission heatmap for Haricodezz" width="540" />
+  </a>
+</div>
 
 </details>
 
@@ -225,6 +272,7 @@
 
 <a href="https://github.com/Haricodezz"><img src="https://img.shields.io/badge/GitHub-Haricodezz-111827?style=for-the-badge&logo=github&logoColor=f8fafc&labelColor=0b0f1a" alt="GitHub Haricodezz" /></a>&nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/hari-prakash-yadav-27788a29b/"><img src="https://img.shields.io/badge/LinkedIn-Hari%20Prakash%20Yadav-111827?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4YmRmOCI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMCAxLTIuMDYzLTIuMDY1IDIuMDY0IDIuMDY0IDAgMSAxIDIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D&labelColor=0b0f1a" alt="LinkedIn Hari Prakash Yadav" /></a>&nbsp;&nbsp;
+<a href="https://leetcode.com/u/Haricodezz/"><img src="https://img.shields.io/badge/LeetCode-Haricodezz-111827?style=for-the-badge&logo=leetcode&logoColor=ffa116&labelColor=0b0f1a" alt="LeetCode Haricodezz" /></a>&nbsp;&nbsp;
 <a href="mailto:hariprakash7059@gmail.com"><img src="https://img.shields.io/badge/Email-hariprakash7059%40gmail.com-111827?style=for-the-badge&logo=gmail&logoColor=a855f7&labelColor=0b0f1a" alt="Email hariprakash7059@gmail.com" /></a>
 
 <br /><br />

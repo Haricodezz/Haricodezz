@@ -99,7 +99,7 @@ def build_hero_banner_svg() -> None:
   <text x="34" y="96" font-family='{FONT}' font-size="38" font-weight="800" fill="{TEXT}">Hi, I'm <tspan fill="url(#accent-grad)">Hari Prakash Yadav</tspan></text>
 
   <!-- Metadata -->
-  <text x="34" y="128" font-family='{FONT}' font-size="14" font-weight="500" fill="{MUTED}">M.Tech Advanced Computing, MANIT Bhopal   &#183;   Bhopal, India   &#183;   AI &amp; Full-Stack Engineering</text>
+  <text x="34" y="128" font-family='{FONT}' font-size="13.5" font-weight="500" fill="{MUTED}">M.Tech Advanced Computing (MANIT Bhopal)   &#183;   B.Tech CSE (BPMCE)   &#183;   Bhopal, India</text>
 </svg>
 """
     (ASSETS / "hero-banner.svg").write_text(svg, encoding="utf-8")

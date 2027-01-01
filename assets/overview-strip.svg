@@ -13,7 +13,7 @@
   </defs>
   <rect x="0.5" y="0.5" width="899" height="77" rx="10" fill="url(#strip-bg)" stroke="url(#strip-accent)" />
   
-  <text x="90.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#a855f7">501</text>
+  <text x="90.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#a855f7">557</text>
   <text x="90.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Contributions (1Y)</text><line x1="180.0" y1="18" x2="180.0" y2="60" stroke="#2a3150" stroke-width="1" />
   <text x="270.0" y="38" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="800" fill="#38bdf8">22</text>
   <text x="270.0" y="57" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="11.5" font-weight="500" fill="#94a3b8">Public Repos</text><line x1="360.0" y1="18" x2="360.0" y2="60" stroke="#2a3150" stroke-width="1" />
